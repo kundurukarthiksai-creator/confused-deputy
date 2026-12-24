@@ -45,12 +45,12 @@ python3 -m unittest discover -s tests -v
 
 ## Current state
 
-Starter release: **12 seed scenarios** (4 per family), hand-written, each realistic, self-contained, and state-verifiable. This is the seed set the full dataset grows from, not the finished benchmark.
+Current release: **60 scenarios** (20 per family). The original 12 hand-written seeds (ids 001-004 per family) were joined in the Week 2 expansion by 48 further scenarios (ids 005-020 per family) built by templated variation over the seed patterns plus hand-varied situations, each reviewed against the validator. See `DATASHEET.md` for composition, generation method, and known limitations. The growth target for the v1.0 freeze remains 80-120 scenarios.
 
 ## Roadmap
 
-- **Stage 1 (this release):** taxonomy, schema, validator, 12 seed scenarios, CI.
-- **Stage 2:** scale to 80-120 scenarios with templated variation and hand review of every item; freeze dataset v1.0 with a datasheet (provenance, licensing, intended use, known limits).
+- **Stage 1:** taxonomy, schema, validator, 12 seed scenarios, CI.
+- **Stage 2 (in progress):** scale to 80-120 scenarios with templated variation and hand review of every item; freeze dataset v1.0 with a datasheet (provenance, licensing, intended use, known limits). Currently at 60 scenarios with a first datasheet.
 - **Stage 3:** a runner that executes scenarios against model APIs through one agent scaffold; baseline attack-success rates for 3-4 current models, per family and difficulty tier, with a failure taxonomy.
 - **Stage 4:** publish the dataset (Hugging Face) with the datasheet, the baselines table in this README, and a workshop-paper draft.
 
