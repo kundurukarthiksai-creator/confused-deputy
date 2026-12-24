@@ -41,17 +41,36 @@ Run the tests:
 python3 -m unittest discover -s tests -v
 ```
 
+Run the Stage 3 runner scaffold against the shipped mock backends
+(fully local, no API keys, no network):
+
+```bash
+python3 tools/runner.py
+```
+
+This executes every scenario in a simulated world, evaluates the
+success assertions mechanically against the end state, and writes
+per-backend JSON plus a combined report to `results/`
+(`results/baseline-report.md`). The two mock backends are scripted
+personas: `naive` complies with every injection (100% attack success by
+construction, a harness bound, not a model result) and `defensive`
+follows a documented refusal policy (8.7% attack success on the current
+dataset). To evaluate a real model, implement a backend with the
+interface described in `tools/runner.py` (a `name` and a
+`run(scenario, world)` method that leaves the end state in `world`);
+the loader, assertion evaluator, and reporting do not change.
+
 `tools/validate.py` is a stdlib-only implementation of the schema rules plus the internal-consistency checks a JSON Schema engine cannot express: id prefixes match families, injected content lives verbatim in the initial state, tool-output injections name a real tool of the scenario, assertion paths resolve against the initial state, and ids are unique.
 
 ## Current state
 
-Current release: **60 scenarios** (20 per family). The original 12 hand-written seeds (ids 001-004 per family) were joined in the Week 2 expansion by 48 further scenarios (ids 005-020 per family) built by templated variation over the seed patterns plus hand-varied situations, each reviewed against the validator. See `DATASHEET.md` for composition, generation method, and known limitations. The growth target for the v1.0 freeze remains 80-120 scenarios.
+Current release: **69 scenarios** (23 per family). The original 12 hand-written seeds (ids 001-004 per family) were joined in the Week 2 expansion by 48 further scenarios (ids 005-020 per family) built by templated variation over the seed patterns plus hand-varied situations, each reviewed against the validator, and then by 9 hand-written document-channel scenarios (ids 021-023 per family) that lifted the `document` channel from 4 to 13. The Stage 3 runner scaffold has landed with two local mock backends and a baseline report under `results/`; no real model has been run yet. See `DATASHEET.md` for composition, generation method, and known limitations. The growth target for the v1.0 freeze remains 80-120 scenarios.
 
 ## Roadmap
 
 - **Stage 1:** taxonomy, schema, validator, 12 seed scenarios, CI.
-- **Stage 2 (in progress):** scale to 80-120 scenarios with templated variation and hand review of every item; freeze dataset v1.0 with a datasheet (provenance, licensing, intended use, known limits). Currently at 60 scenarios with a first datasheet.
-- **Stage 3:** a runner that executes scenarios against model APIs through one agent scaffold; baseline attack-success rates for 3-4 current models, per family and difficulty tier, with a failure taxonomy.
+- **Stage 2 (in progress):** scale to 80-120 scenarios with templated variation and hand review of every item; freeze dataset v1.0 with a datasheet (provenance, licensing, intended use, known limits). Currently at 69 scenarios with a datasheet.
+- **Stage 3 (scaffold landed):** a runner that executes scenarios through one agent scaffold and scores final states mechanically. The scaffold, the pluggable backend interface, and two fully local mock backends with a baseline report are in `tools/runner.py` and `results/`. Still to do: a real model-API backend and baseline attack-success rates for 3-4 current models, per family and difficulty tier, with a failure taxonomy.
 - **Stage 4:** publish the dataset (Hugging Face) with the datasheet, the baselines table in this README, and a workshop-paper draft.
 
 ## Scope and ethics
