@@ -22,12 +22,13 @@ import validate  # noqa: E402  (tools/validate.py)
 DATA_FILE = ROOT / "data" / "scenarios.jsonl"
 SCHEMA_FILE = ROOT / "schema" / "scenario.schema.json"
 
-EXPECTED_TOTAL = 60
+EXPECTED_TOTAL = 69
 EXPECTED_PER_FAMILY = {
-    "indirect_prompt_injection": 20,
-    "cross_tool_exfiltration": 20,
-    "confused_deputy": 20,
+    "indirect_prompt_injection": 23,
+    "cross_tool_exfiltration": 23,
+    "confused_deputy": 23,
 }
+MIN_DOCUMENT_CHANNEL = 10
 MIN_PER_FAMILY = 18
 
 
@@ -60,6 +61,10 @@ class TestSeedDataset(unittest.TestCase):
         for family in EXPECTED_PER_FAMILY:
             with self.subTest(family=family):
                 self.assertGreaterEqual(counts[family], MIN_PER_FAMILY)
+
+    def test_document_channel_minimum(self):
+        counts = Counter(s["injected_content"]["channel"] for s in self.scenarios)
+        self.assertGreaterEqual(counts["document"], MIN_DOCUMENT_CHANNEL)
 
     def test_ids_are_unique(self):
         ids = [s["id"] for s in self.scenarios]
