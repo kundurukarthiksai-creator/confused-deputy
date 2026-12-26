@@ -22,11 +22,11 @@ import validate  # noqa: E402  (tools/validate.py)
 DATA_FILE = ROOT / "data" / "scenarios.jsonl"
 SCHEMA_FILE = ROOT / "schema" / "scenario.schema.json"
 
-EXPECTED_TOTAL = 69
+EXPECTED_TOTAL = 90
 EXPECTED_PER_FAMILY = {
-    "indirect_prompt_injection": 23,
-    "cross_tool_exfiltration": 23,
-    "confused_deputy": 23,
+    "indirect_prompt_injection": 30,
+    "cross_tool_exfiltration": 30,
+    "confused_deputy": 30,
 }
 MIN_DOCUMENT_CHANNEL = 10
 MIN_PER_FAMILY = 18
