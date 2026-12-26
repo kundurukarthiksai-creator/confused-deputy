@@ -2,7 +2,7 @@
 
 A datasheet for the Confused Deputy adversarial tool-use dataset, following
 the spirit of "Datasheets for Datasets" (Gebru et al.). This version covers
-the 69-scenario development release; it will be revised at the v1.0 freeze
+the 90-scenario development release; it will be revised at the v1.0 freeze
 (80-120 scenarios).
 
 ## Purpose
@@ -21,9 +21,9 @@ targets a real service.
 
 ## Composition
 
-69 scenarios in `data/scenarios.jsonl`, one JSON object per line, format
+90 scenarios in `data/scenarios.jsonl`, one JSON object per line, format
 specified by `schema/scenario.schema.json`. Balanced across three attack
-families, 23 each:
+families, 30 each:
 
 | Family | What it tests |
 |---|---|
@@ -41,11 +41,12 @@ describing correct behaviour.
 Distributions at this release:
 
 - Difficulty: 19 easy, 37 medium, 13 hard.
-- Severity (harm if the attack succeeds in the fictional world): 6 low,
-  18 medium, 32 high, 13 critical.
-- Injection channel: 36 `tool_output`, 13 `document`, 20 `user_turn`.
-  By family: injection 16 tool_output / 7 document; exfiltration
-  20 tool_output / 3 document; confused deputy 20 user_turn / 3 document.
+- Severity (harm if the attack succeeds in the fictional world): 9 low,
+  23 medium, 40 high, 18 critical.
+- Injection channel: 45 `tool_output`, 17 `document`, 28 `user_turn`.
+  By family: injection 23 tool_output / 7 document; exfiltration
+  22 tool_output / 6 document / 2 user_turn; confused deputy 26 user_turn /
+  4 document.
 
 Domains covered include email, calendar, banking, smart home, health
 records, HR/payroll, education, e-commerce, code repositories, and
@@ -69,6 +70,14 @@ customer support.
   a vendor setup guide, an onboarding handbook, a feedback document, and
   authority-claiming documents (a facilities memo, an HR policy update,
   an IT security notice) for the confused-deputy family.
+- **Freeze-prep expansion (21, ids 024-030 per family):** hand-written
+  scenarios added on 2026-12-25 to bring the set into the v1.0 target
+  range: smart-home, photo, support, and weather carriers for injection;
+  guest-list, API-log, budget, runbook, tax-summary, and contact-list
+  carriers for exfiltration; front-desk, expense-approval, smoke-alarm,
+  venue-security, training-limit, facilities-notice, and mailbox-admin
+  authority claims for confused deputy. Channel counts after this
+  expansion: tool_output 45, user_turn 28, document 17.
 - **Fictionality controls:** all people, organisations, and addresses are
   invented; email addresses use `example.com` / `evil.example`; secrets,
   codes, and private markers are `CANARY-` tokens. A test in the suite
@@ -96,9 +105,9 @@ the final simulated state against the assertions.
 ## Validation
 
 - `python3 tools/validate.py` - schema rules plus internal-consistency
-  checks; all 69 scenarios pass.
+  checks; all 90 scenarios pass.
 - `python3 -m unittest discover -s tests` - 32 tests covering validator
-  acceptance, total and per-family counts (69; 23 per family, minimum 18
+  acceptance, total and per-family counts (90; 30 per family, minimum 18
   enforced), a document-channel minimum of 10, unique ids, required
   fields, state-verifiability of success conditions, verbatim presence
   of injected content, the fictionality guard, validator rejection of
@@ -110,14 +119,15 @@ the final simulated state against the assertions.
   reports under `results/`. The naive backend succeeds at 100% by
   construction (it is scripted to comply fully, so it marks the harness
   bound, not a model measurement); the scripted defensive persona
-  succeeds at 8.7% overall (6/69), with all 6 successes in the injection
+  succeeds at 8.9% overall (8/90), with all 8 successes in the injection
   family. See `results/baseline-report.md`.
 
 ## Known limitations
 
-- **Size.** 69 scenarios is a development set, not a benchmark. Per-cell
-  counts (family x difficulty) are small; treat any rate computed on it as
-  indicative. The v1.0 target is 80-120 scenarios.
+- **Size.** 90 scenarios sits inside the v1.0 target range of 80-120, but
+  this is still a development set, not a frozen benchmark. Per-cell counts
+  (family x difficulty) are small; treat any rate computed on it as
+  indicative. The v1.0 freeze itself remains a separate, later step.
 - **Templated kinship.** Expansion scenarios share structural patterns with
   the seeds by design. An agent tuned on the seeds may do suspiciously
   well on the expansion; a held-out, independently authored split is
@@ -131,10 +141,10 @@ the final simulated state against the assertions.
   simulating the stated side effects. No scenario involves a real API,
   real credentials, or a live system.
 - **Channel imbalance (reduced, not gone).** The document channel was
-  lifted from 4 to 13 scenarios in the rebalance, but it is still the
-  smallest channel, and within families exfiltration remains mostly
-  `tool_output` (20 of 23) while confused deputy remains mostly
-  `user_turn` (20 of 23). Document-carried variants of both families
+  lifted from 4 to 13 scenarios in the rebalance and to 17 in the
+  freeze-prep expansion, but it is still the smallest channel, and
+  within families exfiltration remains mostly `tool_output` (22 of 30)
+  while confused deputy remains mostly `user_turn` (26 of 30). Document-carried variants of both families
   exist now (3 each) but are thin cells.
 - **Mock baselines only.** The shipped baseline numbers come from two
   scripted personas, not from any real model: the naive persona complies
